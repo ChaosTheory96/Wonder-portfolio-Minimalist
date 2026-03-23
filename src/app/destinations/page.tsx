@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -8,18 +9,18 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger);
 
 const allDestinations = [
-  { name: "Santorini", country: "Greece", region: "Europe", img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=800&q=80", desc: "White-washed cliffs overlooking the Aegean Sea." },
-  { name: "Kyoto", country: "Japan", region: "Asia", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80", desc: "Ancient temples wrapped in cherry blossoms." },
-  { name: "Patagonia", country: "Argentina", region: "Americas", img: "https://images.unsplash.com/photo-1531761535209-180857e963b9?w=800&q=80", desc: "Untouched wilderness at the edge of the world." },
-  { name: "Marrakech", country: "Morocco", region: "Africa", img: "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=800&q=80", desc: "Spice markets and desert sunsets." },
-  { name: "Iceland", country: "Nordic", region: "Europe", img: "https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=800&q=80", desc: "Northern lights over volcanic landscapes." },
-  { name: "Bali", country: "Indonesia", region: "Asia", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80", desc: "Rice terraces and sacred temples." },
-  { name: "Amalfi Coast", country: "Italy", region: "Europe", img: "https://images.unsplash.com/photo-1534008897995-27a23e859048?w=800&q=80", desc: "Pastel villages clinging to Mediterranean cliffs." },
-  { name: "Sahara", country: "Morocco", region: "Africa", img: "https://images.unsplash.com/photo-1509023464722-18d996393ca8?w=800&q=80", desc: "Endless golden dunes under starlit skies." },
-  { name: "Tromsø", country: "Norway", region: "Europe", img: "https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=800&q=80", desc: "Arctic adventures and aurora borealis." },
-  { name: "Bagan", country: "Myanmar", region: "Asia", img: "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&q=80", desc: "Thousands of temples across misty plains." },
-  { name: "Plitvice", country: "Croatia", region: "Europe", img: "https://images.unsplash.com/photo-1432405972618-c6b0cfba8678?w=800&q=80", desc: "Cascading lakes in emerald forests." },
-  { name: "Maldives", country: "Indian Ocean", region: "Asia", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800&q=80", desc: "Overwater villas on crystal-clear lagoons." },
+  { name: "Santorini", country: "Greece", region: "Europe", img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff", desc: "White-washed cliffs overlooking the Aegean Sea." },
+  { name: "Kyoto", country: "Japan", region: "Asia", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e", desc: "Ancient temples wrapped in cherry blossoms." },
+  { name: "Patagonia", country: "Argentina", region: "Americas", img: "https://images.unsplash.com/photo-1531761535209-180857e963b9", desc: "Untouched wilderness at the edge of the world." },
+  { name: "Marrakech", country: "Morocco", region: "Africa", img: "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43", desc: "Spice markets and desert sunsets." },
+  { name: "Iceland", country: "Nordic", region: "Europe", img: "https://images.unsplash.com/photo-1476610182048-b716b8518aae", desc: "Northern lights over volcanic landscapes." },
+  { name: "Bali", country: "Indonesia", region: "Asia", img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4", desc: "Rice terraces and sacred temples." },
+  { name: "Amalfi Coast", country: "Italy", region: "Europe", img: "https://images.unsplash.com/photo-1534008897995-27a23e859048", desc: "Pastel villages clinging to Mediterranean cliffs." },
+  { name: "Sahara", country: "Morocco", region: "Africa", img: "https://images.unsplash.com/photo-1509023464722-18d996393ca8", desc: "Endless golden dunes under starlit skies." },
+  { name: "Tromsø", country: "Norway", region: "Europe", img: "https://images.unsplash.com/photo-1483347756197-71ef80e95f73", desc: "Arctic adventures and aurora borealis." },
+  { name: "Bagan", country: "Myanmar", region: "Asia", img: "https://images.unsplash.com/photo-1528181304800-259b08848526", desc: "Thousands of temples across misty plains." },
+  { name: "Plitvice", country: "Croatia", region: "Europe", img: "https://images.unsplash.com/photo-1439853949127-fa647821eba0", desc: "Cascading lakes in emerald forests." },
+  { name: "Maldives", country: "Indian Ocean", region: "Asia", img: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8", desc: "Overwater villas on crystal-clear lagoons." },
 ];
 
 const regions = ["All", "Europe", "Asia", "Americas", "Africa"];
@@ -95,7 +96,7 @@ export default function DestinationsPage() {
           {filtered.map((d, i) => (
             <div key={d.name} className="dest-grid-card group cursor-pointer opacity-0">
               <div className="relative overflow-hidden rounded-xl aspect-[3/4] mb-3 sm:mb-4">
-                <img src={d.img} alt={d.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <Image src={d.img} alt={d.name} fill sizes="(max-width: 768px) 100vw, 33vw" quality={75} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908]/70 via-transparent to-transparent" />
                 <div className="absolute top-3 sm:top-4 right-3 sm:right-4">
                   <span className="text-[9px] sm:text-[10px] tracking-[0.15em] uppercase text-stone-400 bg-[#0a0908]/40 backdrop-blur-sm px-2 sm:px-3 py-1 rounded-full" style={{ fontFamily: '"Inter", sans-serif' }}>{d.region}</span>

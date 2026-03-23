@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const destinations = [
-  { name: "Santorini", country: "Greece", img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=1200&q=80" },
-  { name: "Kyoto", country: "Japan", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=80" },
-  { name: "Patagonia", country: "Argentina", img: "https://images.unsplash.com/photo-1531761535209-180857e963b9?w=1200&q=80" },
-  { name: "Marrakech", country: "Morocco", img: "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=1200&q=80" },
-  { name: "Iceland", country: "Nordic", img: "https://images.unsplash.com/photo-1476610182048-b716b8518aae?w=1200&q=80" },
+  { name: "Santorini", country: "Greece", img: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff" },
+  { name: "Kyoto", country: "Japan", img: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e" },
+  { name: "Patagonia", country: "Argentina", img: "https://images.unsplash.com/photo-1531761535209-180857e963b9" },
+  { name: "Marrakech", country: "Morocco", img: "https://images.unsplash.com/photo-1489749798305-4fea3ae63d43" },
+  { name: "Iceland", country: "Nordic", img: "https://images.unsplash.com/photo-1476610182048-b716b8518aae" },
 ];
 
 export default function Cinematic() {
@@ -266,7 +267,7 @@ export default function Cinematic() {
       {/* ── SCENE 1: OPENING — The Call ────────── */}
       <section id="main-content" className="scene-hero relative h-[150vh] overflow-hidden">
         <div className="hero-bg sticky top-0 h-screen overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1600&q=80" alt="Tropical beach with turquoise water at sunset" className="w-full h-full object-cover" />
+          <Image src="https://images.unsplash.com/photo-1506929562872-bb421503ef21" alt="Tropical beach with turquoise water at sunset" fill priority sizes="100vw" quality={75} className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0908]/50 via-[#0a0908]/20 to-[#0a0908]" />
           <div className="hero-title-wrap absolute inset-0 flex flex-col items-center justify-center z-10 px-4 sm:px-6">
             <span className="text-[10px] sm:text-[11px] tracking-[0.4em] sm:tracking-[0.5em] uppercase text-amber-400/70 mb-6 sm:mb-8" style={{ fontFamily: '"Inter", sans-serif' }}>A journey awaits</span>
@@ -287,7 +288,7 @@ export default function Cinematic() {
       {/* ── SCENE 2: THE WONDER ────────────────── */}
       <section className="scene-wonder relative" style={{ height: "100vh", background: "radial-gradient(ellipse at 50% 50%, #1a1508 0%, #0a0908 70%)" }}>
         <div className="wonder-bg absolute inset-0 overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&q=80" alt="Mountain lake with reflections" className="w-full h-full object-cover opacity-15" />
+          <Image src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1" alt="Mountain lake with reflections" fill sizes="100vw" quality={60} className="object-cover opacity-15" />
         </div>
         <div className="wonder-text relative z-10 h-full flex items-center justify-center px-4 sm:px-6">
           <p className="text-[clamp(1.4rem,4vw,4rem)] font-light leading-[1.4] text-center max-w-[850px] flex flex-wrap justify-center gap-x-[0.3em] sm:gap-x-[0.35em]">
@@ -320,7 +321,7 @@ export default function Cinematic() {
             {destinations.map((d, i) => (
               <div key={i} className="flex-shrink-0 w-[75vw] sm:w-[32vw] md:w-[28vw] group cursor-pointer">
                 <div className="relative overflow-hidden aspect-[3/4] rounded-lg sm:rounded-xl">
-                  <img src={d.img} alt={d.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={d.img} alt={d.name} fill sizes="33vw" quality={75} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908]/70 via-[#0a0908]/10 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 md:p-8">
                     <span className="text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-stone-400 block mb-1" style={{ fontFamily: '"Inter", sans-serif' }}>{d.country}</span>
@@ -353,13 +354,11 @@ export default function Cinematic() {
       <section className="scene-discovery relative h-[120vh] overflow-hidden" style={{ background: "linear-gradient(180deg, #0a0908 0%, #111420 50%, #0a0908 100%)" }}>
         <div className="sticky top-0 h-screen flex">
           <div className="split-left absolute left-0 top-0 w-[50%] h-[130%] -top-[15%] overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1000&q=80" alt="Mountain landscape at golden hour" className="w-full h-full object-cover"
- />
+            <Image src="https://images.unsplash.com/photo-1501785888041-af3ef285b470" alt="Mountain landscape at golden hour" fill sizes="50vw" quality={75} className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0a0908]/30" />
           </div>
           <div className="split-right absolute right-0 top-0 w-[50%] h-[130%] -top-[15%] overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1000&q=80" alt="Tropical ocean with sandy beach" className="w-full h-full object-cover"
- />
+            <Image src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Tropical ocean with sandy beach" fill sizes="50vw" quality={75} className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-l from-transparent to-[#0a0908]/30" />
           </div>
           <div className="absolute left-1/2 top-0 bottom-0 w-[1px] bg-amber-500/15 z-10" />
@@ -382,7 +381,7 @@ export default function Cinematic() {
       <section className="scene-wisdom relative min-h-[100vh] flex items-center justify-center py-16 sm:py-20 px-4 sm:px-6" style={{ background: "linear-gradient(180deg, #0a0908 0%, #15120a 40%, #15120a 60%, #0a0908 100%)" }}>
         <div className="absolute inset-0 p-[4vw] sm:p-[6vw]">
           <div className="wisdom-img-wrap relative w-full h-full overflow-hidden rounded-xl sm:rounded-2xl">
-            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&q=80" alt="Panoramic mountain landscape" className="w-full h-full object-cover" />
+            <Image src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" alt="Panoramic mountain landscape" fill sizes="100vw" quality={75} className="object-cover" />
             <div className="absolute inset-0 bg-[#0a0908]/55" />
           </div>
         </div>
@@ -409,16 +408,16 @@ export default function Cinematic() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
             {[
-              { img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80", title: "Misty Peaks", loc: "Zhangjiajie, China", tall: false },
-              { img: "https://images.unsplash.com/photo-1509023464722-18d996393ca8?w=800&q=80", title: "Desert Rose", loc: "Sahara, Morocco", tall: true },
-              { img: "https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=800&q=80", title: "Northern Lights", loc: "Tromsø, Norway", tall: false },
-              { img: "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?w=800&q=80", title: "Golden Hour", loc: "Santorini, Greece", tall: true },
-              { img: "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&q=80", title: "Temple Dawn", loc: "Bagan, Myanmar", tall: false },
-              { img: "https://images.unsplash.com/photo-1432405972618-c6b0cfba8678?w=800&q=80", title: "Emerald Waters", loc: "Plitvice, Croatia", tall: false },
+              { img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4", title: "Misty Peaks", loc: "Zhangjiajie, China", tall: false },
+              { img: "https://images.unsplash.com/photo-1509023464722-18d996393ca8", title: "Desert Rose", loc: "Sahara, Morocco", tall: true },
+              { img: "https://images.unsplash.com/photo-1483347756197-71ef80e95f73", title: "Northern Lights", loc: "Tromsø, Norway", tall: false },
+              { img: "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e", title: "Golden Hour", loc: "Santorini, Greece", tall: true },
+              { img: "https://images.unsplash.com/photo-1528181304800-259b08848526", title: "Temple Dawn", loc: "Bagan, Myanmar", tall: false },
+              { img: "https://images.unsplash.com/photo-1439853949127-fa647821eba0", title: "Emerald Waters", loc: "Plitvice, Croatia", tall: false },
             ].map((item, i) => (
               <div key={i} className={`collect-card group overflow-hidden rounded-lg sm:rounded-xl opacity-0 cursor-pointer ${item.tall ? "sm:row-span-2" : ""}`}>
                 <div className="relative w-full h-full overflow-hidden" style={{ aspectRatio: item.tall ? "3/4.5" : "4/3" }}>
-                  <img src={item.img} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <Image src={item.img} alt={item.title} fill sizes="(max-width: 768px) 100vw, 33vw" quality={75} className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908]/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
                     <h3 className="text-lg sm:text-xl font-light group-hover:text-amber-400 transition-colors duration-300">{item.title}</h3>
@@ -435,7 +434,7 @@ export default function Cinematic() {
       <section className="scene-testi relative py-20 sm:py-32 px-4 sm:px-6 md:px-10 border-t border-stone-800/30" style={{ background: "radial-gradient(ellipse at 30% 50%, rgba(245,158,11,0.25) 0%, transparent 60%)" }}>
         <div className="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center">
           <div className="testi-img relative overflow-hidden rounded-xl sm:rounded-2xl aspect-[4/3]">
-            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80" alt="Travelers exploring a mountain landscape" className="w-full h-full object-cover" />
+            <Image src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" alt="Travelers exploring a mountain landscape" fill sizes="50vw" quality={75} className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908]/40 to-transparent" />
           </div>
           <div className="testi-card opacity-0">
@@ -446,7 +445,7 @@ export default function Cinematic() {
             </p>
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden">
-                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah Mitchell" className="w-full h-full object-cover" />
+                <Image src="https://images.unsplash.com/photo-1494790108377-be9c29b29330" alt="Sarah Mitchell" width={48} height={48} quality={75} className="object-cover w-full h-full" />
               </div>
               <div>
                 <p className="text-sm font-medium">Sarah Mitchell</p>

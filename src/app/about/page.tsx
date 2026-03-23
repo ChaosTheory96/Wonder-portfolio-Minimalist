@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -86,7 +87,7 @@ export default function AboutPage() {
       <section className="px-4 sm:px-6 md:px-10 pb-16 sm:pb-24">
         <div className="max-w-[1200px] mx-auto">
           <div className="about-hero-img relative overflow-hidden rounded-xl sm:rounded-2xl aspect-[16/7]">
-            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1600&q=80" alt="Wander team" className="w-full h-full object-cover" />
+            <Image src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" alt="Wander team" fill sizes="100vw" quality={75} className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908]/40 to-transparent" />
           </div>
         </div>
@@ -104,13 +105,13 @@ export default function AboutPage() {
               </p>
             </div>
             <div className="relative overflow-hidden rounded-xl aspect-[4/3]">
-              <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=600&q=80" alt="" className="w-full h-full object-cover" />
+              <Image src="https://images.unsplash.com/photo-1527631746610-bca00a040d60" alt="Travelers on a mountain trail" fill sizes="50vw" quality={75} className="object-cover" />
             </div>
           </div>
 
           <div className="story-block grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center opacity-0">
             <div className="relative overflow-hidden rounded-xl aspect-[4/3] order-2 md:order-1">
-              <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80" alt="" className="w-full h-full object-cover" />
+              <Image src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4" alt="Camping under the stars" fill sizes="50vw" quality={75} className="object-cover" />
             </div>
             <div className="order-1 md:order-2">
               <span className="text-[9px] sm:text-[10px] tracking-[0.3em] uppercase text-amber-500 block mb-3 sm:mb-4" style={{ fontFamily: '"Inter", sans-serif' }}>What We Do</span>
@@ -155,13 +156,13 @@ export default function AboutPage() {
           <h2 className="text-[clamp(1.8rem,4vw,3rem)] font-light leading-[1.1] mb-10 sm:mb-16">The people behind<br /><span className="italic text-amber-400">your journey.</span></h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
             {[
-              { name: "Elena Vasquez", role: "Founder & Lead Curator", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" },
-              { name: "James Chen", role: "Head of Experiences", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" },
-              { name: "Aisha Patel", role: "Creative Director", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80" },
+              { name: "Elena Vasquez", role: "Founder & Lead Curator", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330" },
+              { name: "James Chen", role: "Head of Experiences", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d" },
+              { name: "Aisha Patel", role: "Creative Director", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb" },
             ].map((m) => (
               <div key={m.name} className="team-card opacity-0">
                 <div className="relative overflow-hidden rounded-xl aspect-[3/4] mb-4 sm:mb-5">
-                  <img src={m.img} alt={m.name} className="w-full h-full object-cover" />
+                  <Image src={m.img} alt={m.name} fill sizes="33vw" quality={75} className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0908]/40 to-transparent" />
                 </div>
                 <h3 className="text-lg sm:text-xl font-light">{m.name}</h3>
