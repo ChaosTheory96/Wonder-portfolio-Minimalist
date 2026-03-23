@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  background: #0a0908;
+  color: #f5f0e8;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  overflow-x: hidden;
+}
+
+::selection { background: #d4a853; color: #0a0908; }
+::-webkit-scrollbar { width: 0; }
+
+/* ── Focus states ──────────────────────── */
+:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+a:focus:not(:focus-visible) { outline: none; }
+button:focus:not(:focus-visible) { outline: none; }
+
+/* ── Skip link ─────────────────────────── */
+.skip-link {
+  position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+  z-index: 999999; background: #f59e0b; color: #0a0908;
+  padding: 0.5rem 1rem; border-radius: 0 0 0.5rem 0.5rem;
+  font-family: "Inter", sans-serif; font-size: 0.75rem;
+  text-decoration: none; transition: top 0.2s;
+}
+.skip-link:focus { top: 0; }
+
+/* ── Noise overlay ──────────────────────── */
+.noise {
+  position: fixed; inset: 0; pointer-events: none; z-index: 9998; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Preloader ──────────────────────────── */
+.preloader {
+  position: fixed !important;
+  top: 0 !important; left: 0 !important;
+  width: 100vw !important; height: 100vh !important;
+  z-index: 99999 !important;
+  background: #0a0908 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  will-change: transform;
+}
+
+/* ── Mobile menu ───────────────────────── */
+.mobile-menu {
+  position: fixed; inset: 0; z-index: 99;
+  background: rgba(10, 9, 8, 0.97);
+  backdrop-filter: blur(10px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.mobile-menu.open {
+  opacity: 1; pointer-events: auto;
+}
